@@ -1,0 +1,27 @@
+Merhaba 
+
+Admin Kullanıcı : 123456@hicretkuruyemis.com.tr  (Not Telefon Numarası 123456 şifre 1 ) bu şekildede giriş yapabilirsin
+Admin Şifre : 1
+
+Kullanıcı : 123@hicretkuruyemis.com.tr
+Şifre : 1
+
+Script Nasıl Çalışır?
+
+Php Myadmin sql dosyasını okuttaktan sonra 
+
+config/database.php  dosyası içerisinde 
+
+
+class Database {
+    private $host = 'localhost';
+    private $db_name = 'hicret';
+    private $username = 'root';
+    private $password = '';
+    private $conn;
+
+    public function getConnection() {
+        $this->conn = null;
+
+
+database bağlantısı yaptığında script diret calısır

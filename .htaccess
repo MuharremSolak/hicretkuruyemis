@@ -1,0 +1,38 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Ana sayfa yönlendirmesi
+    RewriteRule ^$ index.php?page=login [L]
+    
+    # Özel sayfalar için temiz URL'ler
+    RewriteRule ^anasayfa/?$ index.php?page=anasayfa [QSA,L]
+    RewriteRule ^dashboard/?$ index.php?page=anasayfa [QSA,L]
+    RewriteRule ^kategoriler/?$ index.php?page=kategoriler [QSA,L]
+    RewriteRule ^urunler/?$ index.php?page=urunler [QSA,L]
+    RewriteRule ^duyurular/?$ index.php?page=duyurular [QSA,L]
+    RewriteRule ^bildirimler/?$ index.php?page=bildirimler [QSA,L]
+    RewriteRule ^kullanicilar/?$ index.php?page=kullanicilar [QSA,L]
+    RewriteRule ^ayarlar/?$ index.php?page=ayarlar [QSA,L]
+    RewriteRule ^login/?$ index.php?page=login [L]
+    RewriteRule ^giriş/?$ index.php?page=login [L]
+    RewriteRule ^cikis/?$ index.php?page=cikis [L]
+    RewriteRule ^logout/?$ index.php?page=cikis [L]
+    
+    # Genel URL gizlemesi - .php uzantısını gizle
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-zA-Z0-9_-]+)/?$ index.php?page=$1 [QSA,L]
+    
+    # Dosyalara doğrudan erişimi engelle
+    RewriteRule ^(config|models|controllers|includes)/ - [F,L]
+    
+    # .php dosyalarına doğrudan erişimi engelle (index.php, AJAX endpoint'leri ve setup dosyaları hariç)
+    RewriteCond %{THE_REQUEST} /([^/]+)\.php[\s?] [NC]
+    RewriteCond %1 !^index$
+    RewriteCond %1 !^get_product$
+    RewriteCond %1 !^get_price_history$
+    RewriteCond %1 !^setup_tables$
+    RewriteCond %1 !^db_test$
+    RewriteRule ^ - [F,L]
+</IfModule>
